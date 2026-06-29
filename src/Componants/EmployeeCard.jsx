@@ -1,0 +1,59 @@
+import { PencilIcon, Trash2Icon, TrashIcon } from 'lucide-react'
+import React from 'react'
+
+const EmployeeCard = ({employee, onEdit, onDelete}) => {
+
+  const handleDelete = async () => {
+    if(!confirm("Do you want to delete this employee"))
+      return;
+  }
+
+
+
+  return (
+    <div className='group relative card card-hover overflow-hidden'>
+      <div className='relative aspect-4/3 w-full overflow-hidden bg-linear-to-br from-slate-100 to-slate-50 pt-6'>
+        <div className='w-full h-full flex items-center justify-center'>
+          <div className='w-16 h-16 rounded-full bg-linear-to-br from-indigo-100 to-slate-100 flex items-center justify-center'>
+            <span className='text-2xl font-medium text-indigo-400'>
+              {employee.firstName[0]} {employee.lastName[0]}
+            </span>
+          </div>
+          {!employee.isDeleted && (
+            <div className='absolute inset-0  bg-linear-to-t from-indigo-700/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center  pt-4 gap-3 '>
+              <button onClick={() => onEdit(employee)}  className='p-2.5 bg-white/99 backdrop-blur-sm text-slate-700 hover:text-indigo-600 rounded-xl shadow-lg transition-all hover:scale-105'>
+                <PencilIcon className='w-4 h-4' />
+              </button>
+
+              <button onClick={handleDelete}    className='p-2.5 bg-white/99 backdrop-blur-sm text-slate-700 hover:text-indigo-600 rounded-xl shadow-lg transition-all hover:scale-105 disabled:opacity-50'>
+                <Trash2Icon className='w-4 h-4' />
+
+              </button>
+            </div>
+
+
+
+          )}
+
+        </div>
+
+      </div>
+
+      <div className = "absolute top-4 left-4 flex gap-2" >
+        <span className='bg-white/90 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold text-slate-600 rounded-lg shadow-sm '>{employee.department || "Remote"}</span>
+        {employee.isDeleted && <span className='bg-red-500/60 font-medium text-white px-2.5 py-1 text-xs rounded'>Deleted</span>}
+
+
+      </div>
+      
+
+      <div className='p-5'>
+        <h3 className='text-slate-900'>{employee.firstName} {employee.lastName}</h3>
+        <p className='text-xs text-slate-500'>{employee.position}</p>
+      </div>
+      
+    </div>
+  )
+}
+
+export default EmployeeCard
